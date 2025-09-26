@@ -37,12 +37,23 @@ dados = {
 }
 
 df = pd.DataFrame(dados)
+# print(df)
+
+# Ex 2: Inspecionar
+#print("\n")
+#print('Agora vamos ver a df.head: \n',df.head())
+#print("\n")
+#print('Agora vamos ver a df.info: \n',df.info())
+#print("\n")
+#print('Agora vamos ver a df.describe: \n',df.describe())
+
+# Ex 3: Seleção de Dados
+#print("\n")
+#print('Linha por índice: \n', df.loc[1]) # linha pelo índice
+#print('Filtrando com condição: \n', df.loc[df["valor"] >= 2000]) # filtrar por condição
+
+# Ex 4: Criar coluna nova -- vamos criar os juros no mes
+df["juros_am"] = (1 + df["juros_aa"])** (1/12) - 1
 print(df)
 
-print("\n")
-# Ex 2: Inspecionar
-print('Agora vamos ver a df.head: \n',df.head())
-print("\n")
-print('Agora vamos ver a df.info: \n',df.info())
-print("\n")
-print('Agora vamos ver a df.describe: \n',df.describe())
+# Ex 4: Agrupar por cliente
